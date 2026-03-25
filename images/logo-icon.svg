@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4aa;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0e11"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="url(#iconGrad)" stroke-width="1.5" opacity="0.35"/>
+  <!-- Clean stylized V -->
+  <path d="M18 16 L32 50 L46 16" fill="none" stroke="url(#iconGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Accent dot -->
+  <circle cx="32" cy="56" r="2" fill="#00d4aa" opacity="0.5"/>
+</svg>
