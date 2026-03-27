@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Fiber. Get Paid. — Velocity One</title>
+  <meta name="description" content="Velocity One reps earn $4,500+ per blitz with uncapped commissions, real training, and warm markets. No experience required. Apply now.">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ===== REPS LANDING — Funnel Overrides ===== */
+
+    /* Kill site nav — this is a standalone funnel */
+    .nav { display: none !important; }
+
+    /* Minimal top bar with logo only */
+    .lp-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .lp-topbar.scrolled {
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,212,170,0.06);
+    }
+
+    .lp-topbar img {
+      height: 32px;
+      width: auto;
+    }
+
+    /* Hero — full-screen, video bg, single CTA focus */
+    .lp-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lp-hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .lp-hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lp-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.8) 50%, rgba(10,10,10,1) 100%);
+    }
+
+    .lp-hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 860px;
+      padding: 0 clamp(20px, 4vw, 60px);
+    }
+
+    .lp-hero-content h1 {
+      margin-bottom: 20px;
+    }
+
+    .lp-hero-content .text-lg {
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .lp-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      animation: bounce-hint 2.5s ease-in-out infinite;
+    }
+
+    /* Proof bar — social proof strip */
+    .proof-bar {
+      background: var(--bg-secondary);
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .proof-bar-stats {
+      display: flex;
+      justify-content: center;
+      gap: clamp(32px, 6vw, 80px);
+      flex-wrap: wrap;
+    }
+
+    .proof-stat {
+      text-align: center;
+    }
+
+    .proof-stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .proof-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Sticky CTA bar at bottom on mobile */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      padding: 12px 20px;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(0,212,170,0.1);
+      display: flex;
+      justify-content: center;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .sticky-cta.visible {
+      transform: translateY(0);
+    }
+
+    .sticky-cta .btn {
+      width: 100%;
+      max-width: 400px;
+      justify-content: center;
+      padding: 14px 32px;
+    }
+
+    /* Earnings breakdown cards */
+    .earnings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .earnings-card {
+      text-align: center;
+      padding: 40px 24px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .earnings-card:hover {
+      border-color: rgba(0,212,170,0.2);
+      transform: translateY(-4px);
+    }
+
+    .earnings-card-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .earnings-card-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .earnings-card-context {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* What you get — compact version */
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 28px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+
+    .perk-item:hover {
+      border-color: rgba(0,212,170,0.15);
+    }
+
+    .perk-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .perk-text h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .perk-text p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Final CTA section — bigger, bolder */
+    .final-cta {
+      text-align: center;
+      padding: clamp(100px, 14vw, 200px) 0;
+      position: relative;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,170,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Responsive overrides */
+    @media (max-width: 768px) {
+      .earnings-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .perks-grid { grid-template-columns: 1fr; }
+      .recruit-story-layout { flex-direction: column; gap: 32px; text-align: center; }
+      .recruit-portrait { width: 200px; }
+      .recruit-story-phase { text-align: center; }
+    }
+  </style>
+</head>
+<body class="no-scrollbar">
+
+  <!-- Minimal Top Bar — Logo Only -->
+  <div class="lp-topbar" id="lp-topbar">
+    <a href="../index.html">
+      <img src="../images/logo-full.png" alt="Velocity One">
+    </a>
+  </div>
+
+  <!-- Hero — Full-Screen Video + Single CTA -->
+  <section class="lp-hero">
+    <div class="lp-hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="../videos/Abstract_Energy_Speed_Video_Generation.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="lp-hero-overlay"></div>
+    <div class="lp-hero-content">
+      <div class="hero-label anim-fade-up" style="margin-bottom: 24px;">
+        <span class="dot"></span> Now Recruiting
+      </div>
+      <h1 class="heading-xl anim-fade-up">Sell Fiber.<br>Get <span class="text-gradient">Paid.</span></h1>
+      <p class="text-lg text-secondary anim-fade-up">
+        No experience needed. No cold leads. Our top reps earn $4,500+ per blitz — and we train you from scratch.
+      </p>
+      <div class="anim-fade-up">
+        <a href="#apply" class="btn btn-primary btn-arrow" style="font-size: 1.05rem; padding: 18px 44px;">Apply Now</a>
+      </div>
+    </div>
+    <div class="lp-scroll-hint">Scroll to learn more</div>
+  </section>
+
+  <!-- Proof Bar — Instant Credibility -->
+  <section class="proof-bar">
+    <div class="container">
+      <div class="proof-bar-stats">
+        <div class="proof-stat">
+          <div class="proof-stat-number text-gradient"><span class="counter" data-target="4500" data-prefix="$" data-suffix="+">$0</span></div>
+          <div class="proof-stat-label">Avg. per blitz</div>
+        </div>
+        <div class="proof-stat">
+          <div class="proof-stat-number"><span class="counter" data-target="0" data-suffix="">0</span></div>
+          <div class="proof-stat-label">Experience required</div>
+        </div>
+        <div class="proof-stat">
+          <div class="proof-stat-number text-gradient"><span class="counter" data-target="100" data-suffix="%">0%</span></div>
+          <div class="proof-stat-label">Commission — no cap</div>
+        </div>
+        <div class="proof-stat">
+          <div class="proof-stat-number"><span class="counter" data-target="14" data-suffix=" days">0</span></div>
+          <div class="proof-stat-label">Blitz cycle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Makes This Different — Tight Value Props -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">Why Reps Choose Us</span>
+        <h2 class="heading-lg anim-fade-up">This isn't another<br>door-to-door <span class="text-gradient">gig.</span></h2>
+      </div>
+      <div class="perks-grid">
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#128176;</div>
+          <div class="perk-text">
+            <h4>Uncapped Commissions</h4>
+            <p>Your paycheck reflects your effort. No ceiling, no politics.</p>
+          </div>
+        </div>
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#128293;</div>
+          <div class="perk-text">
+            <h4>Warm Doors</h4>
+            <p>We spend ad dollars warming every market before you arrive. You're closing, not cold-knocking.</p>
+          </div>
+        </div>
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#127891;</div>
+          <div class="perk-text">
+            <h4>Real Training</h4>
+            <p>Product knowledge, objection handling, and compliance — drilled before day one.</p>
+          </div>
+        </div>
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#129309;</div>
+          <div class="perk-text">
+            <h4>Team Travel</h4>
+            <p>1–2 week blitzes into targeted markets. Compete, travel, and stack wins together.</p>
+          </div>
+        </div>
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#128200;</div>
+          <div class="perk-text">
+            <h4>Career Track</h4>
+            <p>Clear path: rookie → team lead → management. This is a career, not a gig.</p>
+          </div>
+        </div>
+        <div class="perk-item anim-fade-up">
+          <div class="perk-icon">&#128640;</div>
+          <div class="perk-text">
+            <h4>Beyond Sales</h4>
+            <p>Unlock investment programs and 1-on-1 entrepreneurship mentoring as you grow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earnings Breakdown -->
+  <section class="section section-darker">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">The Numbers</span>
+        <h2 class="heading-lg anim-fade-up">What reps actually <span class="text-gradient">earn.</span></h2>
+      </div>
+      <div class="earnings-grid">
+        <div class="earnings-card anim-fade-up">
+          <div class="earnings-card-number text-gradient">$4,500+</div>
+          <div class="earnings-card-label">Per Blitz (Average)</div>
+          <div class="earnings-card-context">1–2 week sprint into a warm market. No base. All commission.</div>
+        </div>
+        <div class="earnings-card anim-fade-up">
+          <div class="earnings-card-number text-gradient">$5,060</div>
+          <div class="earnings-card-label">Simone's First Week</div>
+          <div class="earnings-card-context">Zero sales experience. Completed training and went straight to market.</div>
+        </div>
+        <div class="earnings-card anim-fade-up">
+          <div class="earnings-card-number text-gradient">$0</div>
+          <div class="earnings-card-label">Cap on Commissions</div>
+          <div class="earnings-card-context">There is no ceiling. Your earnings are limited only by your effort.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof — Simone's Story (Scroll-Pinned) -->
+  <section class="recruit-narrative" id="recruit-narrative" style="height: 300vh;">
+    <div class="recruit-pin" id="recruit-pin">
+
+      <!-- Phase 1: The hook -->
+      <div class="recruit-phase" id="recruit-hook">
+        <span class="section-label" style="margin-bottom: 16px; display: block;">Real results. Real people.</span>
+        <h2 class="heading-xl" style="margin-bottom: 0;">
+          Meet <span class="text-gradient">Simone.</span>
+        </h2>
+        <p class="text-lg" style="color: rgba(255,255,255,0.5); margin-top: 16px; max-width: 500px;">She'd never sold a thing in her life.</p>
+      </div>
+
+      <!-- Phase 2: Simone's story — image + text -->
+      <div class="recruit-phase recruit-story-phase" id="recruit-story">
+        <div class="recruit-story-layout">
+          <div class="recruit-portrait">
+            <img src="../images/simone.jpg" alt="Simone — Velocity One Sales Rep">
+            <div class="recruit-portrait-glow"></div>
+          </div>
+          <div class="recruit-story-text">
+            <span class="section-label" style="display: block; margin-bottom: 12px;">First-time rep</span>
+            <h3 class="heading-md">She earned <span class="text-gradient">$5,060</span> in week one.</h3>
+            <p class="text-lg text-secondary" style="margin-top: 12px; line-height: 1.8;">
+              No sales experience. No connections. Just our training program and a warm market. Simone showed up, worked the system, and the results spoke for themselves.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: The closer -->
+      <div class="recruit-phase" id="recruit-dozens">
+        <h2 class="heading-lg" style="max-width: 700px;">
+          There are dozens of Simones.<br><span class="text-gradient">You could be next.</span>
+        </h2>
+        <p class="text-lg" style="color: rgba(255,255,255,0.5); margin-top: 16px; max-width: 480px;">
+          No experience required. Just drive, coachability, and a willingness to bet on yourself.
+        </p>
+        <div style="margin-top: 32px;">
+          <a href="#apply" class="btn btn-primary btn-arrow">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta section-dark" id="apply" data-particles>
+    <div class="container">
+      <span class="section-label anim-fade-up">Your Move</span>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom: 20px;">
+        The markets are warm.<br>The training is built.<br>The only thing missing is <span class="text-gradient">you.</span>
+      </h2>
+      <p class="text-lg text-secondary anim-fade-up" style="max-width: 520px; margin: 0 auto 44px;">
+        No resume. No experience. Just show up ready to learn, and we'll handle the rest.
+      </p>
+      <div class="anim-fade-up" style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="../pages/contact.html" class="btn btn-primary btn-arrow" style="font-size: 1.1rem; padding: 20px 48px;">Apply Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer style="padding: 32px 0; text-align: center; border-top: 1px solid rgba(0,212,170,0.06);">
+    <div class="container">
+      <a href="../index.html" style="display: inline-block; margin-bottom: 12px;">
+        <img src="../images/logo-full.png" alt="Velocity One" style="height: 28px; width: auto;">
+      </a>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">&copy; 2026 Velocity One Fiber Internet Sales. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a href="#apply" class="btn btn-primary btn-arrow">Apply Now</a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    /* ===== Reps Landing — Extra JS ===== */
+
+    // Top bar scroll effect
+    const topbar = document.getElementById('lp-topbar');
+    if (topbar) {
+      window.addEventListener('scroll', () => {
+        topbar.classList.toggle('scrolled', window.scrollY > 60);
+      });
+    }
+
+    // Sticky CTA — show after scrolling past hero
+    const stickyCta = document.getElementById('sticky-cta');
+    if (stickyCta) {
+      ScrollTrigger.create({
+        start: '100vh',
+        onUpdate: (self) => {
+          const pastHero = self.scroll() > window.innerHeight;
+          const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 400);
+          stickyCta.classList.toggle('visible', pastHero && !nearBottom);
+        }
+      });
+    }
+
+    // Override recruit narrative for the shorter 300vh version
+    if (document.getElementById('recruit-narrative')) {
+      // Kill any existing ScrollTriggers for recruit-narrative from main.js
+      ScrollTrigger.getAll().forEach(st => {
+        if (st.vars && st.vars.trigger === '#recruit-narrative') st.kill();
+      });
+
+      const rn = '#recruit-narrative';
+
+      // Re-create with adjusted timing for 300vh
+      gsap.set('#recruit-hook', { opacity: 1 });
+
+      // Phase 1: Hook fades out (0% - 20%)
+      gsap.to('#recruit-hook', {
+        opacity: 0, y: -60, ease: 'power2.in',
+        scrollTrigger: { trigger: rn, start: 'top top', end: '18% top', scrub: true },
+      });
+
+      // Phase 2: Simone's story (20% - 60%)
+      gsap.fromTo('#recruit-story',
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, ease: 'power2.out',
+          scrollTrigger: { trigger: rn, start: '18% top', end: '28% top', scrub: true },
+        }
+      );
+      gsap.to('#recruit-story', {
+        opacity: 0, y: -40, ease: 'power2.in',
+        scrollTrigger: { trigger: rn, start: '52% top', end: '62% top', scrub: true },
+      });
+
+      // Phase 3: "You could be next" (62% - stays)
+      gsap.fromTo('#recruit-dozens',
+        { opacity: 0, y: 30, scale: 0.95 },
+        {
+          opacity: 1, y: 0, scale: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: rn, start: '62% top', end: '75% top', scrub: true },
+        }
+      );
+    }
+  </script>
+</body>
+</html>
