@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Velocity One â Sell Fiber. Build Wealth. Launch Your Future.</title>
+  <meta name="description" content="Join Velocity One's elite fiber sales team. Uncapped commissions, real training, warm markets, investment programs, and a path to entrepreneurship. No experience required.">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ===== joinvelocity.com â Landing Page Overrides ===== */
+
+    /* Hero for landing page â simplified cinematic hero with sticky text */
+    .lp-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lp-hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .lp-hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lp-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.85) 50%, rgba(10,10,10,1) 100%);
+    }
+
+    .lp-hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .lp-hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 clamp(20px, 4vw, 60px);
+    }
+
+    .lp-hero-content .hero-label {
+      margin-bottom: 28px;
+    }
+
+    .lp-hero-content h1 {
+      margin-bottom: 24px;
+    }
+
+    .lp-hero-content .text-lg {
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .lp-hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      animation: bounce-hint 2.5s ease-in-out infinite;
+    }
+
+    /* Earnings ticker */
+    .earnings-ticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .earnings-ticker .tick-item {
+      text-align: center;
+    }
+
+    .earnings-ticker .tick-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .earnings-ticker .tick-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Why Us comparison grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .compare-card {
+      padding: 48px 36px;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .compare-card.them {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .compare-card.us {
+      background: rgba(0, 212, 170, 0.04);
+      border: 1px solid rgba(0, 212, 170, 0.15);
+      box-shadow: 0 0 60px rgba(0, 212, 170, 0.05);
+    }
+
+    .compare-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .compare-card.them h3 { color: var(--text-muted); }
+    .compare-card.us h3 { color: var(--accent); }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .compare-card.them .compare-list li { color: var(--text-muted); }
+    .compare-card.us .compare-list li { color: var(--text-secondary); }
+
+    .compare-list .icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 1rem;
+    }
+
+    .compare-card.them .icon { color: #ff4444; opacity: 0.6; }
+    .compare-card.us .icon { color: var(--accent); }
+
+    /* Stage cards for Earn/Invest/Launch */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .stage-card {
+      padding: 48px 32px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      text-align: center;
+      transition: all 0.4s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gradient-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .stage-card:hover {
+      border-color: rgba(0, 212, 170, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0, 212, 170, 0.05);
+    }
+
+    .stage-card:hover::before { transform: scaleX(1); }
+
+    .stage-badge {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .stage-card h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .stage-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* Full-width quote callout */
+    .quote-callout {
+      text-align: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .quote-callout blockquote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.4;
+      max-width: 900px;
+      margin: 0 auto 24px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .quote-callout cite {
+      font-style: normal;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Day in the life timeline */
+    .day-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 48px;
+    }
+
+    .day-timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(0, 212, 170, 0.1));
+    }
+
+    .day-step {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .day-step::before {
+      content: '';
+      position: absolute;
+      left: -40px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+    }
+
+    .day-time {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .day-step h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .day-step p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* FAQ section */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      padding: 32px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(0, 212, 170, 0.15);
+    }
+
+    .faq-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .faq-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .stage-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .earnings-ticker { gap: 24px; }
+    }
+  </style>
+</head>
+<body class="no-scrollbar">
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="../images/logo-full.png" alt="Velocity One" class="nav-logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#why" class="active">Why V1</a></li>
+        <li><a href="#earnings">Earnings</a></li>
+        <li><a href="#ecosystem">Your Path</a></li>
+        <li><a href="#day">A Day in the Life</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#apply" class="nav-cta">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="lp-hero">
+    <div class="lp-hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="../videos/hero-drone.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="lp-hero-overlay"></div>
+    <canvas class="lp-hero-particles" id="hero-particles"></canvas>
+    <div class="lp-hero-content">
+      <div class="hero-label anim-fade-up">
+        <span class="dot"></span>
+        Now recruiting in West Virginia &amp; Virginia
+      </div>
+      <h1 class="heading-xl anim-fade-up">
+        Knock doors.<br>Build <span class="text-gradient">wealth.</span>
+      </h1>
+      <p class="text-lg text-secondary anim-fade-up">
+        Velocity One isn't another door-to-door gig. It's uncapped commissions, real training, warm markets, and a financial ecosystem designed to turn hustlers into entrepreneurs.
+      </p>
+      <div class="anim-fade-up" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="#apply" class="btn btn-primary btn-arrow">Apply Now</a>
+        <a href="#why" class="btn btn-outline">See Why We're Different</a>
+      </div>
+    </div>
+    <div class="lp-hero-scroll-hint">Scroll to explore</div>
+  </section>
+
+  <!-- Earnings Stats -->
+  <section class="section section-dark" id="earnings">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number text-gradient"><span class="counter" data-target="4500" data-prefix="$">0</span></div>
+          <div class="stat-label">Avg Per Blitz (Top Reps)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient"><span class="counter" data-target="150" data-prefix="$">0</span></div>
+          <div class="stat-label">Avg Per Sale Commission</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient"><span class="counter" data-target="4">0</span></div>
+          <div class="stat-label">Avg Deals Per Rep Per Day</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient"><span class="counter" data-target="0" data-prefix="$">0</span></div>
+          <div class="stat-label">Cost to You to Get Started</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Word Reveal -->
+  <section class="section section-darkest" data-particles>
+    <div class="container" style="text-align: center; padding: 60px 0;">
+      <p class="heading-lg word-reveal" style="max-width: 900px; margin: 0 auto;">
+        We warm every market with targeted ads before you ever knock a door. By the time you show up, homeowners already know who you are.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why We're Different â Comparison -->
+  <section class="section section-darker" id="why">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">Why Velocity One</span>
+        <h2 class="heading-lg anim-fade-up">This isn't what you think <span class="text-gradient">D2D</span> is.</h2>
+        <p class="text-lg text-secondary anim-fade-up" style="max-width: 660px; margin: 0 auto;">
+          Most door-to-door companies throw you into cold territory with a script and a prayer. We built something fundamentally different.
+        </p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card them anim-fade-up">
+          <h3>Other D2D Companies</h3>
+          <ul class="compare-list">
+            <li><span class="icon">&#10007;</span><span>Cold territory â no one knows who you are</span></li>
+            <li><span class="icon">&#10007;</span><span>Sink-or-swim training (or none at all)</span></li>
+            <li><span class="icon">&#10007;</span><span>Capped earnings or complicated pay structures</span></li>
+            <li><span class="icon">&#10007;</span><span>You're a number, not a person</span></li>
+            <li><span class="icon">&#10007;</span><span>No growth path â just more doors</span></li>
+            <li><span class="icon">&#10007;</span><span>You cover your own travel and expenses</span></li>
+          </ul>
+        </div>
+        <div class="compare-card us anim-fade-up">
+          <h3>Velocity One</h3>
+          <ul class="compare-list">
+            <li><span class="icon">&#10003;</span><span>We spend our own ad dollars warming every market before you arrive</span></li>
+            <li><span class="icon">&#10003;</span><span>Full training on product, compliance, objection handling, and territory strategy</span></li>
+            <li><span class="icon">&#10003;</span><span>Uncapped commissions â your paycheck = your effort</span></li>
+            <li><span class="icon">&#10003;</span><span>1-on-1 coaching, daily team huddles, and leadership that knows your name</span></li>
+            <li><span class="icon">&#10003;</span><span>Clear career track: Rep &rarr; Team Lead &rarr; Manager &rarr; Entrepreneur</span></li>
+            <li><span class="icon">&#10003;</span><span>Blitz travel, team housing, and a culture built around winning together</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Divider -->
+  <section class="video-section" style="height: 50vh;">
+    <video autoplay muted loop playsinline>
+      <source src="../videos/Abstract_Energy_Speed_Video_Generation.mp4" type="video/mp4">
+    </video>
+    <div class="video-section-content">
+      <div class="container">
+        <h2 class="heading-xl anim-fade-up" style="text-shadow: 0 4px 40px rgba(0,0,0,0.6);">
+          More than a paycheck.<br>A <span class="text-gradient">launchpad.</span>
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earn. Invest. Launch. -->
+  <section class="section section-dark" id="ecosystem">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">Your Financial Ecosystem</span>
+        <h2 class="heading-lg anim-fade-up">Three stages to <span class="text-gradient">real wealth.</span></h2>
+        <p class="text-lg text-secondary anim-fade-up" style="max-width: 640px; margin: 0 auto;">
+          We know your dream isn't to knock doors forever. That's why we built a system that turns your hustle into something lasting.
+        </p>
+      </div>
+      <div class="stage-grid">
+        <div class="stage-card anim-fade-up">
+          <div class="stage-badge text-gradient">Stage 1</div>
+          <h3 class="text-gradient">Earn.</h3>
+          <p>Uncapped commissions from day one. Top reps clear $4,500+ per blitz. No salary ceiling, no politics â just performance and pay.</p>
+        </div>
+        <div class="stage-card anim-fade-up">
+          <div class="stage-badge text-gradient">Stage 2</div>
+          <h3 class="text-gradient">Invest.</h3>
+          <p>Serious reps unlock our investment program â a structured system to put your earnings to work so your money grows while you do.</p>
+        </div>
+        <div class="stage-card anim-fade-up">
+          <div class="stage-badge text-gradient">Stage 3</div>
+          <h3 class="text-gradient">Launch.</h3>
+          <p>Ready to build something of your own? Get paired 1-on-1 with a mentor who already owns a business â with coaching, strategy, and resources to launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What You Get â Feature Grid -->
+  <section class="section section-darker">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">What You Get</span>
+        <h2 class="heading-lg anim-fade-up">Everything a rep needs to <span class="text-gradient">win.</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128293;</div>
+          <h3>Warm Doors, Not Cold Knocks</h3>
+          <p>We run hyper-targeted digital ad campaigns in every market before you arrive. Homeowners already know the brand and the offer. You're closing, not convincing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127891;</div>
+          <h3>Real Training (Not a PDF)</h3>
+          <p>Product knowledge, objection handling, compliance, and territory strategy â all drilled in person before you ever knock a door. You'll be confident on day one.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128176;</div>
+          <h3>Uncapped Commissions</h3>
+          <p>No salary ceiling. No complicated pay structures. Your paycheck is a direct reflection of your effort. Close more, earn more â it's that simple.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129309;</div>
+          <h3>Travel Blitzes</h3>
+          <p>1â2 week intensive blitzes into targeted markets. Travel with your team, compete together, and stack wins. Plus extended summer programs for peak earning season.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128200;</div>
+          <h3>A Real Career Track</h3>
+          <p>Clear path from rookie to team lead to management. Top performers earn leadership roles, bigger markets, and a real career â not just a gig.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128101;</div>
+          <h3>Team Culture That Wins</h3>
+          <p>You're not alone on a doorstep. You're part of a team that travels, trains, and wins together. The competition is friendly, the energy is real, and the bonds last.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A Day in the Life -->
+  <section class="section section-dark" id="day">
+    <div class="container">
+      <div class="split">
+        <div class="split-text">
+          <span class="section-label anim-fade-up">A Day in the Life</span>
+          <h2 class="heading-lg anim-fade-up">What it actually <span class="text-gradient">looks like.</span></h2>
+          <p class="text-lg text-secondary anim-fade-up">
+            No cubicle. No micromanager. Just a team, a territory, and the freedom to earn what you're worth.
+          </p>
+        </div>
+        <div class="anim-fade-up">
+          <div class="day-timeline">
+            <div class="day-step">
+              <div class="day-time">9:00 AM</div>
+              <h4>Team Huddle</h4>
+              <p>Morning energy session with your team. Goals, strategy, and motivation for the day ahead.</p>
+            </div>
+            <div class="day-step">
+              <div class="day-time">10:00 AM</div>
+              <h4>Hit the Field</h4>
+              <p>Roll into your assigned territory with a partner. Doors are warm from our ad campaigns.</p>
+            </div>
+            <div class="day-step">
+              <div class="day-time">12:30 PM</div>
+              <h4>Midday Check-In</h4>
+              <p>Quick team sync. Celebrate wins, adjust strategy, refuel.</p>
+            </div>
+            <div class="day-step">
+              <div class="day-time">1:30 PM</div>
+              <h4>Afternoon Push</h4>
+              <p>Prime selling hours. This is where top reps stack their deals.</p>
+            </div>
+            <div class="day-step">
+              <div class="day-time">6:00 PM</div>
+              <h4>Wrap &amp; Celebrate</h4>
+              <p>Log your deals, debrief with leadership, and celebrate the day's wins with the team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-darkest">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">From the Field</span>
+        <h2 class="heading-lg anim-fade-up">Real people. Real <span class="text-gradient">results.</span></h2>
+      </div>
+      <div class="features-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="feature-card anim-fade-up">
+          <p style="font-style: italic; margin-bottom: 16px; color: rgba(255,255,255,0.85); line-height: 1.8;">"I had zero sales experience. After training, I earned $5,060 my first week in the field. The warm doors make all the difference â people actually want to talk to you."</p>
+          <p style="margin-top: auto;"><strong>Simone A.</strong></p>
+          <p class="text-secondary" style="font-size: 0.85rem;">Sales Rep â First Blitz</p>
+        </div>
+        <div class="feature-card anim-fade-up">
+          <p style="font-style: italic; margin-bottom: 16px; color: rgba(255,255,255,0.85); line-height: 1.8;">"I've worked for three D2D companies. Velocity One is the first one where I felt like leadership actually cared about my growth â not just my numbers."</p>
+          <p style="margin-top: auto;"><strong>Marcus T.</strong></p>
+          <p class="text-secondary" style="font-size: 0.85rem;">Team Lead â Martinsburg Market</p>
+        </div>
+        <div class="feature-card anim-fade-up">
+          <p style="font-style: italic; margin-bottom: 16px; color: rgba(255,255,255,0.85); line-height: 1.8;">"The investment program changed everything for me. I'm not just making money now â I'm building wealth. That's the difference between a job and a future."</p>
+          <p style="margin-top: auto;"><strong>Jordan P.</strong></p>
+          <p class="text-secondary" style="font-size: 0.85rem;">Senior Rep â Investment Program</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Word Reveal 2 -->
+  <section class="section section-darkest" data-particles>
+    <div class="container" style="text-align: center; padding: 60px 0;">
+      <p class="heading-lg word-reveal" style="max-width: 800px; margin: 0 auto;">
+        No experience required. No resume needed. Just drive, coachability, and a willingness to bet on yourself.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-darker" id="faq">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label anim-fade-up">FAQ</span>
+        <h2 class="heading-lg anim-fade-up">Got <span class="text-gradient">questions?</span></h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item anim-fade-up">
+          <h4>Do I need sales experience?</h4>
+          <p>Not at all. Some of our top performers came in with zero experience. Our training program is designed to take you from complete beginner to confident closer.</p>
+        </div>
+        <div class="faq-item anim-fade-up">
+          <h4>How does pay work?</h4>
+          <p>100% commission-based with no cap. You earn per sale, and our warm-market system means you close more deals faster than traditional D2D. Most reps earn their first commission within 48 hours.</p>
+        </div>
+        <div class="faq-item anim-fade-up">
+          <h4>What's a blitz?</h4>
+          <p>A 1â2 week intensive deployment into a targeted market. You travel with your team, stay together, and hit the ground running. It's focused, competitive, and where top earners stack their income.</p>
+        </div>
+        <div class="faq-item anim-fade-up">
+          <h4>Is this a full-time role?</h4>
+          <p>We offer both blitz-style (travel to a market for 1â2 weeks) and full-time positions in established markets. You choose the format that fits your life.</p>
+        </div>
+        <div class="faq-item anim-fade-up">
+          <h4>What do you sell?</h4>
+          <p>Fiber internet â the fastest, most reliable home internet available. We partner with established ISPs and represent their brand at the door. It's a product people actually want.</p>
+        </div>
+        <div class="faq-item anim-fade-up">
+          <h4>What's the investment program?</h4>
+          <p>After hitting performance milestones, top reps gain access to our structured investment program. We help you put your earnings to work â building real wealth, not just income.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Apply -->
+  <section class="cta-section section-dark" data-particles id="apply">
+    <div class="container">
+      <span class="section-label anim-fade-up">Your move.</span>
+      <h2 class="heading-lg anim-fade-up" style="margin-bottom: 20px;">
+        The training is built. The markets are warm.<br>The only thing missing is <span class="text-gradient">you.</span>
+      </h2>
+      <p class="text-lg text-secondary anim-fade-up" style="max-width: 560px; margin: 0 auto 40px;">
+        Drop your info below and we'll reach out within 24 hours with next steps. No resume required â just tell us a little about yourself.
+      </p>
+
+      <!-- Application Form -->
+      <div class="anim-fade-up" style="max-width: 540px; margin: 0 auto;">
+        <form class="contact-form" id="apply-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="first-name" required placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="last-name" required placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(555) 555-5555">
+          </div>
+          <div class="form-group">
+            <label for="experience">Any sales experience?</label>
+            <select id="experience" name="experience">
+              <option value="none">No experience (that's okay!)</option>
+              <option value="some">Some experience (retail, food service, etc.)</option>
+              <option value="d2d">Door-to-door experience</option>
+              <option value="pro">Professional sales background</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Anything else you want us to know?</label>
+            <textarea id="message" name="message" placeholder="Tell us about yourself, your goals, or just say hey..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent btn-arrow" style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 18px 40px;">
+            Apply Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="../images/logo-full.png" alt="Velocity One" class="footer-logo-img">
+          </a>
+          <p>Recruiting, training, and deploying America's top fiber sales teams. Every deal starts with a knock.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#why">Why Velocity One</a></li>
+            <li><a href="#earnings">Earnings</a></li>
+            <li><a href="#ecosystem">Your Path</a></li>
+            <li><a href="#day">A Day in the Life</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://velocityrep.com" target="_blank">Rep Dashboard</a></li>
+            <li><a href="#apply">Apply Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Current Markets</h4>
+          <ul>
+            <li><a href="#">Martinsburg, WV</a></li>
+            <li><a href="#">Charles Town, WV</a></li>
+            <li><a href="#">Front Royal, VA</a></li>
+            <li><a href="#">Expanding Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Velocity One Fiber Internet Sales. All rights reserved.</span>
+        <span>Every deal starts with a knock.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    // --- Hero Particles ---
+    (function() {
+      const canvas = document.getElementById('hero-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, dots = [];
+
+      function resize() {
+        w = canvas.width = canvas.parentElement.offsetWidth;
+        h = canvas.height = canvas.parentElement.offsetHeight;
+        dots = [];
+        const count = Math.floor((w * h) / 15000);
+        for (let i = 0; i < count; i++) {
+          dots.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + 0.3,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12,
+            o: Math.random() * 0.25 + 0.05,
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach(d => {
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 212, 170, ${d.o})`;
+          ctx.fill();
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < 0 || d.x > w) d.vx *= -1;
+          if (d.y < 0 || d.y > h) d.vy *= -1;
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener('resize', resize);
+    })();
+
+    // --- Smooth anchor scroll ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -80 });
+          // Close mobile nav if open
+          const navLinks = document.querySelector('.nav-links');
+          if (navLinks && navLinks.classList.contains('open')) {
+            navLinks.classList.remove('open');
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
