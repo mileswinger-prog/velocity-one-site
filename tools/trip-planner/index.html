@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiber Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --card: #161616;
+    --line: rgba(0, 212, 170, 0.10);
+    --line-strong: rgba(0, 212, 170, 0.28);
+    --ink: #ffffff;
+    --ink-2: #8a9fa8;
+    --ink-3: #5a7a85;
+    --accent: #00d4aa;
+    --accent-dim: rgba(0, 212, 170, 0.14);
+    --blue: #0099ff;
+    --ok: #00d4aa;
+    --warn: #f5b942;
+    --bad: #ff5c5c;
+    --ok-dim: rgba(0, 212, 170, 0.12);
+    --warn-dim: rgba(245, 185, 66, 0.12);
+    --bad-dim: rgba(255, 92, 92, 0.12);
+    --font-head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --radius: 10px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .chev { width: 26px; height: 26px; }
+  .brand .name { font-family: var(--font-head); font-weight: 700; letter-spacing: 0.14em; font-size: 12px; color: var(--ink-2); text-transform: uppercase; }
+  h1 { font-family: var(--font-head); font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; margin-top: 8px; }
+  .lede { color: var(--ink-2); max-width: 62ch; font-size: 15px; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 28px; margin-top: 28px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  /* ---- inputs ---- */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .panel + .panel { margin-top: 20px; }
+  .panel-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .panel-h h2 { white-space: nowrap; font-family: var(--font-head); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+  .panel-h .sum { font-variant-numeric: tabular-nums; font-family: var(--font-head); font-weight: 600; font-size: 13px; color: var(--ink); text-align: right; }
+  .fields { padding: 14px 18px 18px; display: grid; gap: 12px; }
+  .fields.two { grid-template-columns: 1fr 1fr; }
+  .field { display: grid; gap: 5px; }
+  .field.span { grid-column: 1 / -1; }
+  label { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+  label .hint { color: var(--ink-3); font-weight: 400; }
+  .ctl { position: relative; display: flex; align-items: center; }
+  .ctl .pre, .ctl .post { position: absolute; font-size: 13px; color: var(--ink-3); pointer-events: none; }
+  .ctl .pre { left: 11px; }
+  .ctl .post { right: 11px; }
+  input[type=number], input[type=text] {
+    width: 100%; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line-strong);
+    border-radius: 7px; padding: 8px 11px; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+  }
+  input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .ctl.money input { padding-left: 24px; }
+  .ctl.unit input { padding-right: 52px; }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 12px; font-weight: 500; color: var(--ink-2); background: transparent;
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--accent); }
+  .chip[aria-pressed=true] { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .range-wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .range-val { font-family: var(--font-head); font-weight: 700; font-size: 20px; min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); padding: 0 2px; }
+
+  /* ---- results ---- */
+  .hero { padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(0,212,170,0.06), rgba(0,153,255,0.03) 60%, transparent); }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+  .hero .big { font-family: var(--font-head); font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .hero .big small { font-size: 0.4em; color: var(--ink-2); font-weight: 500; letter-spacing: 0; margin-left: 8px; }
+  .hero .sub { color: var(--ink-2); margin-top: 8px; font-size: 14px; max-width: 60ch; }
+  .hero .sub b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .verdict { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 14px 16px; border-radius: 8px; border: 1px solid transparent; }
+  .verdict .ico { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-family: var(--font-head); }
+  .verdict h3 { font-family: var(--font-head); font-size: 16px; font-weight: 600; }
+  .verdict p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+  .verdict p b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .verdict.ok { background: var(--ok-dim); border-color: rgba(0,212,170,0.3); } .verdict.ok .ico { background: var(--ok); color: var(--bg); }
+  .verdict.warn { background: var(--warn-dim); border-color: rgba(245,185,66,0.35); } .verdict.warn .ico { background: var(--warn); color: var(--bg); }
+  .verdict.bad { background: var(--bad-dim); border-color: rgba(255,92,92,0.35); } .verdict.bad .ico { background: var(--bad); color: var(--bg); }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 20px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { background: var(--card); padding: 14px 16px; }
+  .tile .k { font-size: 12px; color: var(--ink-2); }
+  .tile .v { font-family: var(--font-head); font-size: 24px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .tile .v small { font-size: 13px; color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+  .tile .n { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+
+  section.block { margin-top: 28px; }
+  section.block > h2 { font-family: var(--font-head); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  section.block > p.note { color: var(--ink-2); font-size: 14px; margin-top: 4px; max-width: 70ch; }
+
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 14px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  th { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; background: var(--bg-2); }
+  th:first-child, td:first-child { text-align: left; }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.is-target td { background: var(--accent-dim); }
+  tr.is-target td:first-child { color: var(--accent); font-weight: 600; }
+  td.neg { color: var(--bad); }
+  td .pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .pill.ok { background: var(--ok-dim); color: var(--ok); } .pill.warn { background: var(--warn-dim); color: var(--warn); } .pill.bad { background: var(--bad-dim); color: var(--bad); }
+
+  .chart { position: relative; margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 12px 8px 4px; }
+  .chart svg { width: 100%; height: auto; display: block; font-family: var(--font-body); }
+  .chart .tip { position: absolute; pointer-events: none; background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; font-size: 12.5px; color: var(--ink); white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 6px 20px rgba(0,0,0,0.5); font-variant-numeric: tabular-nums; }
+  .chart .tip[hidden] { display: none; }
+  .chart .tip .m { color: var(--ink-2); }
+
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+  @media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
+  .how .panel { padding: 16px 18px; }
+  .how h3 { font-family: var(--font-head); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .how p, .how li { font-size: 13.5px; color: var(--ink-2); }
+  .how ul { padding-left: 18px; display: grid; gap: 4px; }
+  .how code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--ink); background: var(--bg-2); padding: 1px 5px; border-radius: 4px; }
+  .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; }
+
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toast { font-size: 12.5px; color: var(--accent); align-self: center; }
+
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
+  @media (prefers-reduced-motion: no-preference) { .chip, .btn, input { transition: border-color .15s, background .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l7 7-7 7H4l7-7z" fill="#00d4aa"/></svg>
+        <span class="name">Velocity One · Ops</span>
+      </div>
+      <h1>Fiber Trip Planner</h1>
+    </div>
+    <p class="lede">Plug in the trip. It tells you the <strong>most you can spend on travel</strong> and still clear your margin, and <strong>how many installs</strong> the trip needs before the money makes sense.</p>
+  </header>
+
+  <div class="grid">
+    <!-- ================= INPUTS ================= -->
+    <div>
+      <div class="panel">
+        <div class="panel-h"><h2>The trip</h2><span class="sum" id="sumTrip"></span></div>
+        <div class="fields two">
+          <div class="field">
+            <label for="installs">Installs expected <span class="hint">completed, not sold</span></label>
+            <div class="ctl"><input type="number" id="installs" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="days">Days on the ground</label>
+            <div class="ctl"><input type="number" id="days" min="1" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="reps">Reps traveling</label>
+            <div class="ctl"><input type="number" id="reps" min="1" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field span">
+            <label for="margin">Target margin <span class="hint">of ISP revenue</span></label>
+            <div class="range-wrap">
+              <input type="range" id="margin" min="0" max="45" step="1" aria-describedby="marginTicks">
+              <span class="range-val" id="marginVal"></span>
+            </div>
+            <div class="ticks" id="marginTicks"><span>0%</span><span>11% (Logan)</span><span>30%</span><span>45%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Per install</h2><span class="sum" id="sumDeal"></span></div>
+        <div class="fields">
+          <div class="field">
+            <label for="rev">ISP pays Velocity One</label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="rev" min="0" step="5" inputmode="decimal"></div>
+            <div class="chips" data-for="rev">
+              <button class="chip" type="button" data-v="460">$460 · current</button>
+              <button class="chip" type="button" data-v="375">$375 · Glo 1 Gig</button>
+              <button class="chip" type="button" data-v="275">$275 · Glo 500M</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pay">Rep pay <span class="hint">the tier this trip's volume lands in</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="pay" min="0" step="5" inputmode="decimal"></div>
+            <div class="chips" data-for="pay">
+              <button class="chip" type="button" data-v="240">T1 $240</button>
+              <button class="chip" type="button" data-v="250">T2 $250</button>
+              <button class="chip" type="button" data-v="275">T3 $275</button>
+              <button class="chip" type="button" data-v="300">T4 $300</button>
+              <button class="chip" type="button" data-v="350">T5 $350</button>
+              <button class="chip" type="button" data-v="200">Glo $200</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="other">Other per-deal cost <span class="hint">override, referral, CRM fees</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="other" min="0" step="5" inputmode="decimal"></div>
+            <div class="chips" data-for="other">
+              <button class="chip" type="button" data-v="0">$0</button>
+              <button class="chip" type="button" data-v="30">$30 override</button>
+              <button class="chip" type="button" data-v="40">$40 override + referral</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Travel cost estimate</h2><span class="sum" id="sumCost"></span></div>
+        <div class="fields two">
+          <div class="field">
+            <label for="flight">Flight, round trip <span class="hint">per rep</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="flight" min="0" step="5" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="lodgeUnits">Lodging units <span class="hint">Airbnbs / rooms</span></label>
+            <div class="ctl"><input type="number" id="lodgeUnits" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="lodge">Lodging per night <span class="hint">per unit</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="lodge" min="0" step="5" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="cars">Rental cars</label>
+            <div class="ctl"><input type="number" id="cars" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="car">Rental per day <span class="hint">per car</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="car" min="0" step="1" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="perdiem">Meals / per diem <span class="hint">per rep per day</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="perdiem" min="0" step="5" inputmode="decimal"></div>
+          </div>
+          <div class="field span">
+            <label for="misc">Fuel, tolls, supplies, other <span class="hint">whole trip</span></label>
+            <div class="ctl money"><span class="pre">$</span><input type="number" id="misc" min="0" step="10" inputmode="decimal"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="copyLink">Copy link to this scenario</button>
+        <button class="btn" type="button" id="reset">Reset to defaults</button>
+        <span class="toast" id="toast" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
+    <div>
+      <div class="hero">
+        <div class="eyebrow">Most you can spend on travel</div>
+        <div class="big"><span id="allowedTotal">$0</span><small id="allowedPerDay"></small></div>
+        <p class="sub" id="allowedSub"></p>
+        <div class="verdict" id="verdict">
+          <div class="ico" id="verdictIco">✓</div>
+          <div><h3 id="verdictH"></h3><p id="verdictP"></p></div>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><div class="k">Room for travel per install</div><div class="v" id="tAllowPer"></div><div class="n" id="tAllowPerN"></div></div>
+        <div class="tile"><div class="k">Installs needed for target</div><div class="v" id="tNeed"></div><div class="n" id="tNeedN"></div></div>
+        <div class="tile"><div class="k">Break-even installs</div><div class="v" id="tBreak"></div><div class="n">covers rep pay + travel, 0% margin</div></div>
+        <div class="tile"><div class="k">Projected margin at plan</div><div class="v" id="tMargin"></div><div class="n" id="tMarginN"></div></div>
+      </div>
+
+      <section class="block">
+        <h2>When it starts making sense</h2>
+        <p class="note">Margin on this trip as installs come in, at the cost estimate on the left. The flat line is your target; the dot is your install plan.</p>
+        <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+      </section>
+
+      <section class="block">
+        <h2>Same trip, different margin bars</h2>
+        <p class="note">How much travel each margin target leaves room for, how many installs the estimated cost then needs, and what you clear at exactly that count.</p>
+        <div class="tbl-wrap"><table id="sens">
+          <thead><tr><th>Target margin</th><th>Travel room / install</th><th>Travel budget at plan</th><th>Installs needed</th><th>Per rep per day</th><th>Profit at that count</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section class="block">
+        <h2>How the math works</h2>
+        <div class="how">
+          <div class="panel">
+            <h3>The rule</h3>
+            <p>Every install brings in the ISP payment. Rep pay and per-deal costs come off the top. Whatever is left has to cover travel <em>and</em> your margin.</p>
+            <div class="formula">travel room per install = revenue × (1 − margin) − rep pay − other</div>
+            <div class="formula">max travel spend = installs × travel room per install</div>
+            <div class="formula">installs needed = trip cost ÷ travel room per install</div>
+            <p>Margin is measured against ISP revenue, the same way Logan's 11% doc does it. The most margin any trip can make is <code id="maxMargin"></code>, which is what you keep with zero travel spend.</p>
+          </div>
+          <div class="panel">
+            <h3>Where the defaults come from</h3>
+            <ul>
+              <li><b>$460 revenue and the $240–$350 tiers</b> are from the "Trip Profitability — 11% Margin Targets" doc (Aug 2026).</li>
+              <li><b>$375 / $275 and $200 rep pay</b> are the Glo Fiber (Embrase) rates from the pay reconciliation reference.</li>
+              <li><b>Flights, Airbnb and rental rates</b> are the April 2026 "Ripple Travel Cost Estimates" from SLC: flights $205–$425, Airbnb $115–$285 a night, sedans $34–$46 a day. Meals and fuel were not in that sheet.</li>
+              <li><b>4 reps for 9–12 days</b> mirrors the Crestview, FL booking.</li>
+              <li>Tiers are retroactive: crossing a threshold repays every deal at the new rate, so pick the tier the whole trip will land in, not the starting one.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>Estimates only. Installs means completed installs paid by the ISP, not doors sold. Cancellations before install pay nothing, so plan on the number you expect to actually get paid for.</footer>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEF = { installs: 40, days: 10, reps: 4, margin: 30, rev: 460, pay: 240, other: 0,
+                flight: 350, lodgeUnits: 1, lodge: 170, cars: 1, car: 50, perdiem: 0, misc: 400 };
+  const KEYS = Object.keys(DEF);
+  const $ = id => document.getElementById(id);
+  const money = (n, d = 0) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = n => (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%';
+  const num = n => n.toLocaleString('en-US');
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+  // ----- state -----
+  function read() {
+    const s = {};
+    for (const k of KEYS) { const v = parseFloat($(k).value); s[k] = Number.isFinite(v) ? v : 0; }
+    return s;
+  }
+  function write(s) {
+    for (const k of KEYS) $(k).value = s[k];
+  }
+  function fromHash() {
+    const h = location.hash.replace(/^#/, '');
+    if (!h) return null;
+    const p = new URLSearchParams(h); const s = {}; let any = false;
+    for (const k of KEYS) { if (p.has(k)) { const v = parseFloat(p.get(k)); if (Number.isFinite(v)) { s[k] = v; any = true; } } }
+    return any ? { ...DEF, ...s } : null;
+  }
+  function fromStore() { try { const j = localStorage.getItem('v1-trip-planner'); return j ? { ...DEF, ...JSON.parse(j) } : null; } catch (e) { return null; } }
+  function save(s) {
+    try { localStorage.setItem('v1-trip-planner', JSON.stringify(s)); } catch (e) {}
+    const p = new URLSearchParams(); for (const k of KEYS) p.set(k, s[k]);
+    history.replaceState(null, '', '#' + p.toString());
+  }
+
+  // ----- model -----
+  function model(s) {
+    const m = s.margin / 100;
+    const contrib = s.rev - s.pay - s.other;                 // what V1 keeps per install before travel
+    const room = s.rev * (1 - m) - s.pay - s.other;          // travel room per install at target
+    const cost = s.flight * s.reps + s.lodge * s.lodgeUnits * s.days + s.car * s.cars * s.days + s.perdiem * s.reps * s.days + s.misc;
+    const allowed = s.installs * room;
+    const revenue = s.installs * s.rev;
+    const profit = s.installs * contrib - cost;
+    const margin = revenue > 0 ? profit / revenue : (cost > 0 ? -Infinity : 0);
+    const need = room > 0 ? Math.ceil(cost / room) : Infinity;
+    const brk = contrib > 0 ? Math.ceil(cost / contrib) : Infinity;
+    const maxMargin = s.rev > 0 ? contrib / s.rev : 0;
+    const repDays = s.reps * s.days;
+    return { m, contrib, room, cost, allowed, revenue, profit, margin, need, brk, maxMargin, repDays };
+  }
+
+  // ----- render -----
+  function render() {
+    const s = read(); save(s); const r = model(s);
+    $('marginVal').textContent = s.margin + '%';
+    $('sumTrip').textContent = `${num(s.installs)} installs · ${s.days}d · ${s.reps} reps`;
+    $('sumDeal').textContent = `keep ${money(r.contrib)} / install`;
+    $('sumCost').textContent = money(r.cost);
+    $('maxMargin').textContent = pct(r.maxMargin * 100);
+
+    // chips
+    document.querySelectorAll('.chips').forEach(g => {
+      const v = s[g.dataset.for];
+      g.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(parseFloat(c.dataset.v) === v)));
+    });
+
+    // hero
+    const feasible = r.room > 0;
+    $('allowedTotal').textContent = feasible ? money(Math.max(0, r.allowed)) : '$0';
+    $('allowedPerDay').textContent = feasible && s.days > 0 ? `${money(r.allowed / s.days)} / day` : '';
+    if (!feasible) {
+      $('allowedSub').innerHTML = `A <b>${s.margin}%</b> margin is out of reach at these rates: revenue ${money(s.rev)} minus rep pay ${money(s.pay)}${s.other ? ' and ' + money(s.other) + ' other' : ''} leaves <b>${pct(r.maxMargin * 100)}</b> before a single dollar of travel. Lower the target, the tier, or the per-deal costs.`;
+    } else {
+      $('allowedSub').innerHTML = `${num(s.installs)} installs × ${money(r.room, 2)} of travel room each. That is <b>${money(r.allowed / Math.max(1, r.repDays))}</b> per rep per day across ${num(r.repDays)} rep-days, versus your estimate of <b>${money(r.cost)}</b> (${money(r.cost / Math.max(1, r.repDays))} per rep-day).`;
+    }
+
+    // verdict
+    const v = $('verdict'); v.classList.remove('ok', 'warn', 'bad');
+    let cls, ico, h, p;
+    if (!feasible) {
+      cls = 'bad'; ico = '!'; h = 'This margin target cannot be hit';
+      p = `Even with free travel you keep ${pct(r.maxMargin * 100)} of revenue. Best case at these numbers: ${pct(r.margin * 100)} on ${num(s.installs)} installs.`;
+    } else if (r.cost <= r.allowed) {
+      const cushion = r.allowed - r.cost;
+      cls = 'ok'; ico = '✓'; h = `Trip clears ${s.margin}% with ${money(cushion)} to spare`;
+      p = `Projected margin <b>${pct(r.margin * 100)}</b>, profit <b>${money(r.profit)}</b> on <b>${money(r.revenue)}</b> revenue. You could lose ${num(Math.max(0, s.installs - r.need))} installs and still hit target.`;
+    } else if (r.margin >= 0 && r.margin >= r.m * 0.6) {
+      cls = 'warn'; ico = '~'; h = `Profitable, but short of ${s.margin}%`;
+      p = `Projected margin <b>${pct(r.margin * 100)}</b>. You need <b>${num(r.need)}</b> installs (${num(r.need - s.installs)} more) or <b>${money(r.cost - r.allowed)}</b> less travel to reach target.`;
+    } else {
+      cls = 'bad'; ico = '!'; h = r.profit < 0 ? 'This trip loses money' : `Well short of ${s.margin}%`;
+      p = `Projected margin <b>${pct(r.margin * 100)}</b>, profit <b>${money(r.profit)}</b>. Break-even is <b>${num(r.brk)}</b> installs; the ${s.margin}% target needs <b>${num(r.need)}</b>.`;
+    }
+    v.classList.add(cls); $('verdictIco').textContent = ico; $('verdictH').textContent = h; $('verdictP').innerHTML = p;
+
+    // tiles
+    $('tAllowPer').textContent = feasible ? money(r.room, 2) : '—';
+    $('tAllowPerN').textContent = `of ${money(r.contrib)} kept after rep pay`;
+    $('tNeed').textContent = Number.isFinite(r.need) ? num(r.need) : '—';
+    $('tNeedN').textContent = Number.isFinite(r.need) && r.repDays > 0 ? `${(r.need / r.repDays).toFixed(2)} per rep per day` : 'not reachable at this tier';
+    $('tBreak').textContent = Number.isFinite(r.brk) ? num(r.brk) : '—';
+    $('tMargin').textContent = Number.isFinite(r.margin) ? pct(r.margin * 100) : '—';
+    $('tMarginN').textContent = `${money(r.profit)} profit on ${money(r.revenue)}`;
+
+    renderTable(s, r);
+    renderChart(s, r);
+  }
+
+  function renderTable(s, r) {
+    const rows = [...new Set([11, 20, 25, 30, 35, 40, s.margin])].sort((a, b) => a - b);
+    const tb = $('sens').querySelector('tbody'); tb.innerHTML = '';
+    for (const mm of rows) {
+      const room = s.rev * (1 - mm / 100) - s.pay - s.other;
+      const allowed = s.installs * room;
+      const need = room > 0 ? Math.ceil(r.cost / room) : Infinity;
+      const perRepDay = Number.isFinite(need) && r.repDays > 0 ? need / r.repDays : NaN;
+      const profitAtNeed = Number.isFinite(need) ? need * r.contrib - r.cost : NaN;
+      const tr = document.createElement('tr');
+      if (mm === s.margin) tr.className = 'is-target';
+      let status = '';
+      if (room <= 0) status = '<span class="pill bad">unreachable</span>';
+      else if (r.cost <= allowed) status = '<span class="pill ok">clears</span>';
+      else if (s.installs >= need * 0.8) status = '<span class="pill warn">close</span>';
+      else status = '<span class="pill bad">short</span>';
+      tr.innerHTML = `<td>${mm}%${mm === s.margin ? ' · target' : ''}${status}</td>` +
+        `<td class="${room < 0 ? 'neg' : ''}">${money(room, 2)}</td>` +
+        `<td class="${allowed < 0 ? 'neg' : ''}">${room > 0 ? money(allowed) : '—'}</td>` +
+        `<td>${Number.isFinite(need) ? num(need) : '—'}</td>` +
+        `<td>${Number.isFinite(perRepDay) ? perRepDay.toFixed(2) : '—'}</td>` +
+        `<td>${Number.isFinite(profitAtNeed) ? money(profitAtNeed) : '—'}</td>`;
+      tb.appendChild(tr);
+    }
+  }
+
+  // ----- chart: margin vs installs, single series -----
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  let chartState = null;
+  function renderChart(s, r) {
+    const host = $('chart'); const tip = $('tip');
+    host.querySelectorAll('svg').forEach(n => n.remove());
+    const W = 720, H = 300, L = 52, R = 20, T = 18, B = 40;
+    const iw = W - L - R, ih = H - T - B;
+    const xMax = Math.max(10, Math.ceil(Math.max(s.installs * 1.5, Number.isFinite(r.need) ? r.need * 1.25 : 0, Number.isFinite(r.brk) ? r.brk * 1.4 : 0) / 5) * 5);
+    const yMin = -0.30, yMax = Math.max(0.50, Math.ceil((r.maxMargin + 0.05) * 10) / 10);
+    const x = n => L + (n / xMax) * iw;
+    const y = m => T + (1 - (m - yMin) / (yMax - yMin)) * ih;
+    const marginAt = n => n <= 0 ? (r.cost > 0 ? yMin : 0) : (n * r.contrib - r.cost) / (n * s.rev);
+
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Projected margin as installs increase' });
+    // grid + y axis labels
+    for (let m = yMin; m <= yMax + 1e-9; m += 0.10) {
+      const yy = y(m); const zero = Math.abs(m) < 1e-9;
+      svg.appendChild(el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: zero ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.06)', 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: L - 8, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#8a9fa8' }, Math.round(m * 100) + '%'));
+    }
+    // x axis ticks
+    const step = xMax <= 40 ? 5 : xMax <= 100 ? 10 : xMax <= 200 ? 20 : 50;
+    for (let n = 0; n <= xMax; n += step) {
+      svg.appendChild(el('text', { x: x(n), y: H - B + 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#8a9fa8' }, n));
+    }
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: '#5a7a85', 'letter-spacing': '0.08em' }, 'COMPLETED INSTALLS'));
+
+    // shaded zone at or above target
+    if (r.room > 0) {
+      svg.appendChild(el('rect', { x: L, y: T, width: iw, height: Math.max(0, y(r.m) - T), fill: 'rgba(0,212,170,0.05)' }));
+    }
+    // target line
+    const ty = y(r.m);
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: ty, y2: ty, stroke: '#00d4aa', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', opacity: 0.8 }));
+    svg.appendChild(el('text', { x: L + 6, y: ty - 6, 'text-anchor': 'start', 'font-size': 11, fill: '#00d4aa', 'font-weight': 600 }, `target ${s.margin}%`));
+
+    // curve
+    const pts = []; const N = 160;
+    for (let i = 0; i <= N; i++) { const n = (i / N) * xMax; const m = clamp(marginAt(n), yMin, yMax); pts.push([x(n), y(m)]); }
+    svg.appendChild(el('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), fill: 'none', stroke: '#ffffff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+
+    // needed marker
+    if (Number.isFinite(r.need) && r.need <= xMax && r.need > 0) {
+      svg.appendChild(el('line', { x1: x(r.need), x2: x(r.need), y1: ty, y2: H - B, stroke: '#00d4aa', 'stroke-width': 1, opacity: 0.5 }));
+      svg.appendChild(el('text', { x: x(r.need) + 5, y: H - B - 6, 'font-size': 11, fill: '#00d4aa' }, `${num(r.need)} needed`));
+    }
+    // plan marker
+    if (s.installs > 0 && s.installs <= xMax) {
+      const py = y(clamp(r.margin, yMin, yMax));
+      const good = r.margin >= r.m;
+      svg.appendChild(el('circle', { cx: x(s.installs), cy: py, r: 6.5, fill: good ? '#00d4aa' : (r.margin >= 0 ? '#f5b942' : '#ff5c5c'), stroke: '#161616', 'stroke-width': 2 }));
+      const lx = x(s.installs) + (s.installs > xMax * 0.8 ? -10 : 10);
+      svg.appendChild(el('text', { x: lx, y: py - 12, 'text-anchor': s.installs > xMax * 0.8 ? 'end' : 'start', 'font-size': 11.5, fill: '#ffffff', 'font-weight': 600 }, `plan: ${num(s.installs)} → ${pct(r.margin * 100)}`));
+    }
+    // crosshair layer
+    const cross = el('line', { x1: 0, x2: 0, y1: T, y2: H - B, stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1, visibility: 'hidden' });
+    const dot = el('circle', { r: 4.5, fill: '#ffffff', stroke: '#161616', 'stroke-width': 2, visibility: 'hidden' });
+    svg.appendChild(cross); svg.appendChild(dot);
+    const hit = el('rect', { x: L, y: T, width: iw, height: ih, fill: 'transparent' });
+    svg.appendChild(hit);
+    host.appendChild(svg);
+    chartState = { svg, cross, dot, tip, x, y, xMax, yMin, yMax, marginAt, L, iw, T, s, r };
+
+    hit.addEventListener('pointermove', onMove); hit.addEventListener('pointerleave', onLeave);
+  }
+  function onMove(ev) {
+    const c = chartState; if (!c) return;
+    const rect = c.svg.getBoundingClientRect();
+    const fx = (ev.clientX - rect.left) / rect.width * 720;
+    const n = Math.round(clamp((fx - c.L) / c.iw, 0, 1) * c.xMax);
+    const m = c.marginAt(n); const cy = c.y(clamp(m, c.yMin, c.yMax)); const cx = c.x(n);
+    c.cross.setAttribute('x1', cx); c.cross.setAttribute('x2', cx); c.cross.setAttribute('visibility', 'visible');
+    c.dot.setAttribute('cx', cx); c.dot.setAttribute('cy', cy); c.dot.setAttribute('visibility', 'visible');
+    const profit = n * c.r.contrib - c.r.cost;
+    c.tip.innerHTML = `<b>${num(n)} installs</b> · ${pct(m * 100)}<br><span class="m">profit ${money(profit)} · revenue ${money(n * c.s.rev)}</span>`;
+    c.tip.hidden = false;
+    const host = c.tip.parentElement.getBoundingClientRect();
+    const px = rect.left - host.left + cx / 720 * rect.width;
+    const py = rect.top - host.top + cy / 300 * rect.height - 10;
+    c.tip.style.left = clamp(px, 90, host.width - 90) + 'px'; c.tip.style.top = Math.max(44, py) + 'px';
+  }
+  function onLeave() { const c = chartState; if (!c) return; c.cross.setAttribute('visibility', 'hidden'); c.dot.setAttribute('visibility', 'hidden'); c.tip.hidden = true; }
+
+  // ----- wiring -----
+  write(fromHash() || fromStore() || DEF);
+  for (const k of KEYS) $(k).addEventListener('input', render);
+  document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return; $(g.dataset.for).value = c.dataset.v; render();
+  }));
+  $('reset').addEventListener('click', () => { write(DEF); render(); flash('Defaults restored'); });
+  $('copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); flash('Link copied'); }
+    catch (e) { flash('Copy the address bar URL to share'); }
+  });
+  let tmo; function flash(t) { $('toast').textContent = t; clearTimeout(tmo); tmo = setTimeout(() => $('toast').textContent = '', 2200); }
+  window.addEventListener('hashchange', () => { const h = fromHash(); if (h) { write(h); render(); } });
+  render();
+})();
+</script>
+</body>
+</html>
